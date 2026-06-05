@@ -36,9 +36,19 @@ npx serve .
 - Formulário de contacto
 - Design responsivo com menu mobile
 
+## Otimização de imagens
+
+As obras estão em **WebP** (qualidade 88) para carregamento rápido sem perda visível de qualidade.
+
+```bash
+npm run optimize:images
+```
+
 ## Deploy
 
 Site estático — pode ser publicado em Netlify, Vercel, GitHub Pages ou qualquer hosting de ficheiros estáticos.
+
+Repositório GitHub: [github.com/DyphGH/trishs-eye](https://github.com/DyphGH/trishs-eye)
 
 Para Netlify Forms, mantém o atributo `netlify` no formulário de contacto (se configurado no `index.html`).
 

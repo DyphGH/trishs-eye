@@ -1,0 +1,3 @@
+Adiciona branding mobile, partilha social e otimiza imagens.
+
+Inclui icones PWA, preview WhatsApp, conversao WebP (-83% de peso) e scripts de geracao.
