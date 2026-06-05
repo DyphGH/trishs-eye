@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trish's Eye | Portfolio</title>
+    
+    <meta property="og:title" content="Trish's Eye | Portfolio">
+    <meta property="og:description" content="Da imaginação ao quadro, da aventura à moldura... Linhas moldadas pelo vento, acrílico seco pelo tempo.">
+    <meta property="og:image" content="R1.png">
+    <meta property="og:type" content="website">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+
+    <style>
+        .no-select { 
+            user-select: none; 
+            -webkit-user-select: none; 
+            -moz-user-select: none; 
+            -ms-user-select: none; 
+            -webkit-user-drag: none; 
+        }
+        
+        html { 
+            scrollbar-width: none; 
+            -ms-overflow-style: none; 
+        }
+        
+        html::-webkit-scrollbar { 
+            display: none; 
+        }
+        
+        body { 
+            margin: 0; 
+            padding: 0; 
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; 
+            background-image: url('fundo.png'); 
+            background-size: cover; 
+            background-position: center; 
+            background-attachment: fixed; 
+            color: #333; 
+            overflow-x: hidden; 
+        }
+
+        #splash-screen { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            background-color: rgba(255, 255, 255, 0.4); 
+            backdrop-filter: blur(5px); 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 9999; 
+            transition: opacity 0.8s ease; 
+        }
+        
+        .titulo-script { 
+            font-family: 'Pinyon Script', cursive; 
+            font-size: 3.5rem; 
+            color: #D4AF37; 
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.4); 
+            margin: 0; 
+            position: absolute; 
+            top: 30px; 
+            left: 50px; 
+            pointer-events: none; 
+        }
+        
+        .btn-lang { 
+            padding: 12px 30px; 
+            font-size: 1rem; 
+            border: 1px solid #333; 
+            background: rgba(255, 255, 255, 0.7); 
+            color: #333; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            transition: all 0.3s; 
+            margin: 5px; 
+        }
+        
+        .btn-lang:hover { background: #333; color: #fff; }
+
+        #site-principal { display: none; width: 100%; opacity: 0; }
+        
+        .barra-topo { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 65px; 
+            background-color: #111; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 0 40px; 
+            box-sizing: border-box; 
+            z-index: 1000; 
+        }
+        
+        .desktop-links { display: flex; gap: 30px; flex: 1; align-items: center; }
+        .desktop-links.direita { justify-content: flex-end; }
+        
+        .menu-link { 
+            color: #fff; 
+            text-decoration: none; 
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            transition: color 0.3s ease; 
+            cursor: pointer; 
+        }
+        
+        .menu-link:hover { color: #D4AF37; }
+        
+        .titulo-script-branco { 
+            font-family: 'Pinyon Script', cursive; 
+            font-size: 2.6rem; 
+            color: #fff; 
+            margin: 0; 
+            cursor: pointer; 
+            transition: color 0.4s ease; 
+        }
+        
+        .titulo-script-branco:hover { color: #D4AF37; }
+
+        .lang-selector { 
+            position: relative; 
+            cursor: pointer; 
+            display: flex; 
+            flex-direction: column; 
+            color: #fff; 
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px; 
+            z-index: 1100; 
+        }
+        
+        .lang-current { display: flex; align-items: center; gap: 8px; padding: 5px 10px; transition: color 0.3s; }
+        .lang-current:hover { color: #D4AF37; }
+        .setinha { font-size: 0.5rem; margin-left: 2px; transition: transform 0.3s ease; }
+        .lang-selector:hover .setinha { transform: rotate(180deg); }
+        
+        .lang-dropdown { 
+            position: absolute; 
+            top: 100%; 
+            left: 0; 
+            background: #111; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            display: none; 
+            flex-direction: column; 
+            min-width: 100%; 
+            box-sizing: border-box; 
+        }
+        
+        .lang-dropdown.show { display: flex; }
+        .lang-option { display: flex; align-items: center; gap: 8px; padding: 10px; transition: color 0.3s, background 0.3s; }
+        .lang-option:hover { color: #D4AF37; background: rgba(255, 255, 255, 0.1); }
+        .lang-flag { width: 22px; height: auto; border-radius: 2px; }
+        .lang-mobile { display: none; }
+
+        .btn-hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; position: absolute; right: 25px; }
+        .btn-hamburger span { width: 30px; height: 2px; background-color: #fff; transition: 0.3s; }
+        
+        #menu-mobile { 
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
+            background: rgba(17, 17, 17, 0.98); z-index: 9999; 
+            display: flex; flex-direction: column; align-items: center; justify-content: center; 
+            gap: 40px; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; 
+        }
+        
+        #menu-mobile.ativo { opacity: 1; pointer-events: auto; }
+        .fechar-menu-mobile { position: absolute; top: 30px; right: 30px; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; }
+        .menu-link-mobile { color: #fff; font-size: 1.5rem; text-transform: uppercase; letter-spacing: 4px; text-decoration: none; cursor: pointer; transition: color 0.3s; }
+        .menu-link-mobile:hover { color: #D4AF37; }
+
+        .seccao-full { 
+            width: 100%; min-height: 100vh; display: flex; flex-direction: column; 
+            align-items: center; justify-content: center; box-sizing: border-box; 
+            position: relative; padding: 100px 0 60px 0; 
+        }
+        
+        #seccao-arte { background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(2px); }
+        #seccao-historia { background-color: rgba(245, 245, 245, 0.95); }
+        #seccao-contacto { background-color: rgba(20, 20, 20, 0.95); color: #fff; padding-bottom: 20px; }
+        
+        .titulo-seccao { font-family: 'Helvetica Neue', sans-serif; font-weight: 300; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 40px; text-align: center; }
+
+        .hero-section { padding: 0; }
+        .frase-container { max-width: 800px; margin-bottom: 40px; padding: 0 20px; z-index: 2; text-align: center; }
+        .frase-poema { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-style: italic; color: #06406F; text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.8); line-height: 1.4; margin: 0; }
+        .botao-descobrir-arte { padding: 15px 50px; font-size: 0.9rem; letter-spacing: 4px; text-transform: uppercase; color: #06406F; border: 1px solid #06406F; background: rgba(255, 255, 255, 0.15); cursor: pointer; transition: 0.4s; z-index: 2; }
+        .botao-descobrir-arte:hover { background: #06406F; color: #fff; }
+
+        .grelha-colecoes { 
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; 
+            width: 90%; max-width: 1200px; margin: 0 auto; 
+        }
+        
+        .livro-colecao { 
+            width: 280px; height: 380px; cursor: pointer; 
+            transition: transform 0.6s ease, box-shadow 0.3s; 
+            display: flex; align-items: center; justify-content: center; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3); text-align: center; border: 1px solid; 
+        }
+        
+        .livro-colecao:hover { transform: translateY(-10px) scale(1.02); box-shadow: 20px 20px 50px rgba(0,0,0,0.5); }
+        .nome-estilo { display: block; font-family: 'Pinyon Script', cursive; font-size: 2.5rem; margin-bottom: 20px; }
+        .clique-abrir { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; opacity: 0.7; }
+        
+        .capa-marine { background: #06406F; border-color: #7CC8D1; color: #fff; } 
+        .capa-marine .nome-estilo { color: #7CC8D1; }
+        .capa-gold { background: #1a1a1a; border-color: #D4AF37; color: #fff; } 
+        .capa-gold .nome-estilo { color: #D4AF37; }
+        .capa-green { background: #0f3814; border-color: #50c878; color: #fff; } 
+        .capa-green .nome-estilo { color: #50c878; }
+        .capa-purple { background: #260a33; border-color: #d694ff; color: #fff; } 
+        .capa-purple .nome-estilo { color: #d694ff; }
+        .capa-random { background: #111; border-color: #ff007f; color: #fff; } 
+        .capa-random .nome-estilo { color: #ff007f; }
+
+        .modal-livro-aberto { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            backdrop-filter: blur(10px); z-index: 2000; display: none; opacity: 0; 
+            transition: opacity 0.5s ease; overflow-y: auto; 
+        }
+        
+        .visual-marine { background: rgba(255, 255, 255, 0.95); } 
+        .visual-gold { background: rgba(15, 15, 15, 0.98); color: #fff; } 
+        .visual-green { background: rgba(10, 20, 12, 0.98); color: #fff; } 
+        .visual-purple { background: rgba(18, 10, 25, 0.98); color: #fff; } 
+        .visual-random { background: rgba(20, 20, 25, 0.98); color: #fff; }
+        
+        .fechar-livro { 
+            position: fixed; top: 30px; right: 50px; background: none; 
+            border: 1px solid; padding: 10px 20px; cursor: pointer; 
+            letter-spacing: 2px; z-index: 2100; text-transform: uppercase; 
+            font-size: 0.8rem; transition: 0.3s; 
+        }
+        
+        .visual-marine .fechar-livro { border-color: #111; color: #111; } 
+        .visual-marine .fechar-livro:hover { background: #111; color: #fff; }
+        .visual-gold .fechar-livro, .visual-green .fechar-livro, .visual-purple .fechar-livro, .visual-random .fechar-livro { border-color: #fff; color: #fff; }
+        .visual-gold .fechar-livro:hover, .visual-green .fechar-livro:hover, .visual-purple .fechar-livro:hover, .visual-random .fechar-livro:hover { background: #fff; color: #111; }
+        
+        .conteudo-galeria { padding: 100px 50px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .grelha-fotos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 50px; }
+
+        .visualizador-slide { position: relative; background: transparent; height: 400px; border: none; overflow: hidden; }
+        .carrossel-container { width: 100%; height: 100%; overflow: hidden; position: relative; }
+        .trilho-imgs { display: flex; width: 300%; height: 100%; transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); transform: translateX(-33.333%); }
+        
+        .container-imagem-relativa { 
+            position: relative; width: 33.333%; height: 100%; display: flex; 
+            justify-content: center; align-items: center; padding: 10px; box-sizing: border-box; 
+        }
+        
+        .img-obra { 
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain; 
+            filter: drop-shadow(0px 10px 20px rgba(0,0,0,0.15)); 
+            cursor: zoom-in; 
+            transition: transform 0.3s ease; 
+            position: relative; 
+            z-index: 1;
+            image-rendering: -webkit-optimize-contrast;
+            image-rendering: high-quality;
+            transform: translateZ(0);
+        }
+        .container-imagem-relativa:hover .img-obra { transform: scale(1.03) translateZ(0); } 
+
+        .marca-agua { 
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+            width: 40%; max-width: 120px; height: auto; opacity: 0.8; 
+            pointer-events: none; z-index: 5; 
+        }
+
+        /* --- SELO SOLD AUTOMÁTICO --- */
+        .img-vendida {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70%;
+            max-width: 300px;
+            height: auto;
+            opacity: 0.6; /* Transparência a 40% (0.6 visível) */
+            pointer-events: none; /* MUITO IMPORTANTE: permite clicar através da imagem */
+            z-index: 7; /* Fica acima de tudo, mas invisível ao clique */
+        }
+
+        #trilho-gigante .img-obra { cursor: default; }
+        #trilho-gigante .container-imagem-relativa:hover .img-obra { transform: translateZ(0); }
+        #trilho-gigante .marca-agua { max-width: 250px; opacity: 0.8; }
+        #trilho-gigante .img-vendida { max-width: 400px; }
+
+        .seta-slide { 
+            position: absolute; top: 50%; transform: translateY(-50%); color: #fff; border: none; 
+            width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; 
+            z-index: 10; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity 0.4s ease, background 0.3s; 
+        }
+        .visualizador-slide:hover .seta-slide { opacity: 1; }
+        .visual-marine .seta-slide { background: rgba(6, 64, 111, 0.6); } .visual-marine .seta-slide:hover { background: rgba(6, 64, 111, 1); }
+        .visual-gold .seta-slide { background: rgba(212, 175, 55, 0.6); } .visual-gold .seta-slide:hover { background: rgba(212, 175, 55, 1); }
+        .visual-green .seta-slide { background: rgba(80, 200, 120, 0.6); } .visual-green .seta-slide:hover { background: rgba(80, 200, 120, 1); }
+        .visual-purple .seta-slide { background: rgba(163, 114, 194, 0.6); } .visual-purple .seta-slide:hover { background: rgba(163, 114, 194, 1); }
+        .visual-random .seta-slide { background: rgba(0, 180, 200, 0.6); } .visual-random .seta-slide:hover { background: rgba(0, 180, 200, 1); }
+        .seta-esq { left: 10px; } .seta-dir { right: 10px; } .seta-slide.escondida { opacity: 0 !important; pointer-events: none; }
+
+        #modal-obra-detalhe { 
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(245, 245, 245, 0.98); backdrop-filter: blur(15px); 
+            z-index: 3000; display: none; opacity: 0; transition: opacity 0.5s ease; overflow-y: auto; 
+        }
+        .layout-detalhe { display: flex; align-items: center; justify-content: space-between; height: 100vh; padding: 0 5%; gap: 40px; box-sizing: border-box; }
+        .detalhe-esquerda, .detalhe-direita { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .detalhe-esquerda { align-items: flex-end; text-align: right; } .detalhe-direita { align-items: flex-start; text-align: left; }
+        .detalhe-centro { flex: 2; height: 75vh; }
+        .titulo-obra-gigante { font-family: 'Pinyon Script', cursive; font-size: 4rem; color: #06406F; margin: 0 0 10px 0; }
+        .bio-obra-gigante { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; color: #333; line-height: 1.6; margin-bottom: 30px; }
+
+        .historia-container { display: flex; width: 85%; max-width: 1200px; align-items: center; gap: 60px; padding: 20px; }
+        .historia-foto-grid { flex: 1; display: grid; grid-template-columns: 1fr .7fr; grid-template-rows: auto auto; gap: 15px; max-width: 500px; }
+        .img-trish-1 { grid-column: 1; grid-row: 1 / 3; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); min-height: 350px; }
+        .img-trish-2 { grid-column: 2; grid-row: 1; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .img-trish-3 { grid-column: 2; grid-row: 2; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 6px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .historia-texto-wrapper { flex: 1.2; text-align: left; }
+        .historia-texto { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-style: italic; color: #06406F; line-height: 1.6; margin-bottom: 20px; }
+        
+        .contacto-container { display: flex; width: 80%; max-width: 1000px; gap: 50px; }
+        .contacto-esquerdo, .contacto-direito { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .contacto-esquerdo { align-items: flex-start; border-right: 1px solid rgba(255, 255, 255, 0.2); padding-right: 50px; }
+        .info-item { margin-bottom: 30px; display: flex; flex-direction: column; }
+        .info-label { font-family: 'Helvetica Neue', sans-serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: #7CC8D1; margin-bottom: 8px; }
+        .info-texto { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #fff; text-decoration: none; transition: color 0.3s; }
+        .info-texto:hover { color: #D4AF37; }
+        .contacto-direito { align-items: center; }
+        
+        .formulario-contacto { width: 100%; max-width: 400px; display: flex; flex-direction: column; gap: 25px; }
+        .formulario-contacto input, .formulario-contacto textarea { background: transparent; border: none; border-bottom: 1px solid rgba(255, 255, 255, 0.3); color: #fff; font-family: 'Helvetica Neue', sans-serif; font-size: 0.95rem; padding: 10px 5px; transition: border-color 0.3s ease; }
+        .formulario-contacto input:focus, .formulario-contacto textarea:focus { outline: none; border-bottom: 1px solid #D4AF37; }
+        .formulario-contacto input::placeholder, .formulario-contacto textarea::placeholder { color: rgba(255, 255, 255, 0.6); font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-style: italic; }
+        .formulario-contacto textarea { resize: none; }
+        
+        .site-footer { width: 100%; background-color: rgba(20, 20, 20, 0.95); color: rgba(255, 255, 255, 0.5); text-align: center; padding: 25px 0; font-family: 'Helvetica Neue', sans-serif; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,0.05); margin-top: 60px; }
+        
+        .botao-estilo { margin-top: 10px; padding: 12px 40px; font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; color: #fff; border: 1px solid #fff; background: transparent; cursor: pointer; transition: 0.4s; text-decoration: none; display: inline-block; text-align: center; }
+        .botao-estilo:hover { background: #fff; color: #111; }
+        .botao-estilo.escuro { color: #06406F; border-color: #06406F; } 
+        .botao-estilo.escuro:hover { background: #06406F; color: #fff; }
+
+        @media (max-width: 768px) {
+            .desktop-links { display: none !important; }
+            .btn-hamburger { display: flex; right: 20px; }
+            .barra-topo { justify-content: center; padding: 0 20px; height: 60px; }
+            .titulo-script { font-size: 2.6rem; top: 15px; left: 15px; }
+            
+            .lang-desktop { display: none !important; }
+            .lang-mobile { display: flex; position: absolute; left: 15px; top: 50%; transform: translateY(-50%); }
+            .lang-current, .lang-option { padding: 5px; gap: 5px; }
+            .lang-txt-mob { font-size: 0.7rem; }
+            
+            .seccao-full { padding: 80px 15px 40px; }
+            .titulo-seccao { font-size: 1.4rem; margin-bottom: 25px; }
+            .frase-container { margin-bottom: 30px; width: 95%; padding: 0 10px; }
+            .frase-poema { font-size: 1.6rem; }
+            
+            .grelha-colecoes { gap: 25px; padding-bottom: 20px; flex-direction: column; align-items: center; }
+            .livro-colecao { width: 260px; height: 350px; }
+            .nome-estilo { font-size: 2.2rem; }
+            
+            .fechar-livro { right: 10px; top: 10px; font-size: 0.6rem; padding: 8px 12px; }
+            .conteudo-galeria { padding: 70px 10px 40px; }
+            #txt-colecao-aberta { font-size: 2rem; margin-bottom: 10px; }
+            #txt-instrucao-galeria { font-size: 0.7rem; margin-bottom: 20px; }
+            .grelha-fotos { gap: 30px; margin-top: 20px; }
+            .visualizador-slide { height: 280px; } 
+            
+            .marca-agua { max-width: 80px; }
+            .seta-slide { opacity: 0.9; width: 35px; height: 35px; font-size: 1rem; } 
+            .seta-esq { left: 0px; } .seta-dir { right: 0px; }
+            
+            .layout-detalhe { flex-direction: column; height: auto; padding: 70px 15px 30px; gap: 15px; text-align: center; }
+            .detalhe-esquerda { align-items: center; text-align: center; order: 1; }
+            .titulo-obra-gigante { font-size: 2.6rem; margin-bottom: 0; }
+            .detalhe-centro { width: 100%; height: 45vh; order: 2; margin: 10px 0; }
+            #trilho-gigante .marca-agua { max-width: 150px; } 
+            .detalhe-direita { align-items: center; text-align: center; order: 3; }
+            .bio-obra-gigante { font-size: 1.1rem; margin-bottom: 20px; }
+            
+            .historia-container { flex-direction: column; width: 95%; gap: 20px; text-align: center; padding: 0; }
+            .historia-foto-grid { display: block; width: 100%; max-width: 320px; margin: 0 auto; }
+            .img-trish-1 { min-height: auto; height: auto; border-radius: 12px; } 
+            .img-trish-2, .img-trish-3 { display: none; } 
+            .historia-texto-wrapper { padding-right: 0; }
+            .historia-texto { font-size: 1.25rem; text-align: center; margin-bottom: 15px; }
+            
+            .contacto-container { flex-direction: column; align-items: center; text-align: center; gap: 35px; }
+            .contacto-esquerdo { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-right: 0; padding-bottom: 30px; align-items: center; width: 100%; }
+            .formulario-contacto { max-width: 100%; gap: 15px; }
+            .info-texto { font-size: 1.3rem; }
+            .formulario-contacto input, .formulario-contacto textarea { padding: 15px 5px; font-size: 1rem; } 
+        }
+    </style>
+</head>
+<body>
+
+    <div id="splash-screen" class="no-select">
+        <p class="titulo-script">Trish's eye</p>
+        <div class="botoes-idioma">
+            <button class="btn-lang no-select" onclick="entrarNoSite('pt')">Português</button>
+            <button class="btn-lang no-select" onclick="entrarNoSite('en')">English</button>
+        </div>
+    </div>
+
+    <div id="menu-mobile" class="no-select">
+        <button class="fechar-menu-mobile no-select" onclick="fecharMenuMobile()">✕</button>
+        <a class="menu-link-mobile no-select" id="link-arte-mob" onclick="irPara('seccao-arte')">Arte</a>
+        <a class="menu-link-mobile no-select" id="link-historia-mob" onclick="irPara('seccao-historia')">História</a>
+        <a class="menu-link-mobile no-select" id="link-contacto-mob" onclick="irPara('seccao-contacto')">Contacto</a>
+    </div>
+
+    <div id="site-principal">
+        
+        <header class="barra-topo no-select">
+            <div class="lang-selector lang-mobile no-select">
+                <div class="lang-current" onclick="toggleLangMenu('mob')">
+                    <img id="flag-current-mob" class="lang-flag" src="PT.png" draggable="false" alt="Language">
+                    <span id="txt-current-mob" class="lang-txt-mob">Pt</span>
+                    <span class="setinha">▼</span>
+                </div>
+                <div id="lang-dropdown-mob" class="lang-dropdown">
+                    <div class="lang-option" onclick="selecionarIdiomaOpcao()">
+                        <img id="flag-option-mob" class="lang-flag" src="ENG.png" draggable="false" alt="Other Language">
+                        <span id="txt-option-mob" class="lang-txt-mob">Eng</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="desktop-links no-select">
+                <a class="menu-link no-select" id="link-contacto-pc" onclick="rolarPara('seccao-contacto')">Contacto</a>
+                <a class="menu-link no-select" id="link-arte-pc" onclick="rolarPara('seccao-arte')">Arte</a>
+            </div>
+            
+            <div style="text-align: center; flex: 0 1 auto;" class="no-select">
+                <p class="titulo-script-branco no-select" onclick="rolarPara('hero')">Trish's eye</p>
+            </div>
+            
+            <div class="desktop-links direita no-select">
+                <div class="lang-selector lang-desktop no-select">
+                    <div class="lang-current" onclick="toggleLangMenu('desk')">
+                        <img id="flag-current-desk" class="lang-flag" src="PT.png" draggable="false" alt="Language">
+                        <span id="txt-current-desk" class="lang-txt-desk">Português</span>
+                        <span class="setinha">▼</span>
+                    </div>
+                    <div id="lang-dropdown-desk" class="lang-dropdown">
+                        <div class="lang-option" onclick="selecionarIdiomaOpcao()">
+                            <img id="flag-option-desk" class="lang-flag" src="ENG.png" draggable="false" alt="Other Language">
+                            <span id="txt-option-desk" class="lang-txt-desk">English</span>
+                        </div>
+                    </div>
+                </div>
+                <a class="menu-link no-select" id="link-historia-pc" onclick="rolarPara('seccao-historia')">História</a>
+            </div>
+
+            <div class="btn-hamburger no-select" onclick="abrirMenuMobile()">
+                <span></span><span></span><span></span>
+            </div>
+        </header>
+
+        <section class="seccao-full hero-section" id="hero">
+            <div class="frase-container no-select">
+                <h1 id="texto-poema" class="frase-poema no-select">
+                    Da imaginação ao quadro, da aventura à moldura...<br>Linhas moldadas pelo vento, acrílico seco pelo tempo.
+                </h1>
+            </div>
+            <button id="btn-descobrir" class="botao-descobrir-arte no-select" onclick="rolarPara('seccao-arte')">Arte</button>
+        </section>
+
+        <section id="seccao-arte" class="seccao-full no-select">
+            <h2 id="titulo-galeria" class="titulo-seccao no-select">Coleções</h2>
+            <div class="grelha-colecoes no-select">
+                <div class="livro-colecao capa-marine no-select" onclick="abrirLivroMarine()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo no-select">Marine Essence</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+                <div class="livro-colecao capa-gold no-select" onclick="abrirLivroGold()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo txt-gold-titulo no-select">Golden Embers</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+                <div class="livro-colecao capa-green no-select" onclick="abrirLivroGreen()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo txt-green-titulo no-select">Emerald Flow</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+                <div class="livro-colecao capa-purple no-select" onclick="abrirLivroPurple()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo txt-purple-titulo no-select">Violet Mystique</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+                <div class="livro-colecao capa-random no-select" onclick="abrirLivroRandom()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo txt-random-titulo no-select">Explosão de Cores</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccao-historia" class="seccao-full no-select">
+            <h2 id="titulo-historia" class="titulo-seccao no-select">A Minha História</h2>
+            <div class="historia-container no-select">
+                <div class="historia-foto-grid no-select">
+                    <img src="trish.png" draggable="false" alt="Trish" class="img-trish-1 no-select">
+                    <img src="trish2.png" draggable="false" alt="Trish" class="img-trish-2 no-select">
+                    <img src="trish3.png" draggable="false" alt="Trish" class="img-trish-3 no-select">
+                </div>
+                <div class="historia-texto-wrapper no-select">
+                    <h3 id="historia-titulo" class="titulo-seccao no-select" style="color: #06406F; font-size: 1.8rem; margin-bottom: 15px;">Sou Trish Symmonds.</h3>
+                    <p id="historia-paragrafo-1" class="historia-texto no-select">Há algum tempo, após deixar de trabalhar, vi o meu dia a dia mudar completamente — do movimento constante para o silêncio.</p>
+                    <p id="historia-paragrafo-2" class="historia-texto no-select">Foi durante o período do Covid que comecei a pintar, como forma de me distrair e relaxar. Sozinha, entre falhas e erros, fui aprendendo e ensinando-me a criar, transformando a imaginação em algo real.</p>
+                    <p id="historia-paragrafo-3" class="historia-texto no-select">Com o tempo, evoluí. E de muitas tentativas nasceram obras que hoje carregam algo único — não têm um só significado, mas aquele que cada pessoa sente ao olhar.</p>
+                    <p id="historia-paragrafo-4" class="historia-texto no-select">E é assim que partilho um pouco de mim… através da minha arte. 🎨</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccao-contacto" class="seccao-full no-select">
+            <h2 id="titulo-contacto" class="titulo-seccao no-select">Contacto</h2>
+            <div class="contacto-container">
+                <div class="contacto-esquerdo">
+                    <div class="info-item">
+                        <span class="info-label no-select" id="label-email">Email</span>
+                        <a href="mailto:rayandtrisharco@gmail.com" target="_blank" class="info-texto">rayandtrisharco@gmail.com</a>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label no-select" id="label-telefone">WhatsApp / Telefone</span>
+                        <a href="https://wa.me/351933960332" target="_blank" class="info-texto">+351 933960332</a>
+                    </div>
+                    <a href="https://www.instagram.com/trish_eyes?utm_source=qr&igsh=MTUweWtpdWdnNmJhdw==" target="_blank" class="botao-estilo no-select">Instagram</a>
+                </div>
+                <div class="contacto-direito">
+                    <form name="contacto" method="POST" data-netlify="true" class="formulario-contacto" id="form-contacto">
+                        <input type="hidden" name="form-name" value="contacto" />
+                        <input type="text" id="form-nome" name="nome" placeholder="Nome" required>
+                        <input type="email" id="form-email" name="email" placeholder="Email" required>
+                        <input type="text" id="form-assunto" name="assunto" placeholder="Assunto" required>
+                        <textarea id="form-mensagem" name="mensagem" placeholder="Mensagem" rows="4" required></textarea>
+                        <button type="submit" id="btn-enviar" class="botao-estilo no-select">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+            
+            <footer class="site-footer">
+                <span id="txt-copyright">© 2026 Trish's Eye | Trish Symmonds. Todos os direitos reservados.</span>
+            </footer>
+        </section>
+    </div>
+
+    <div id="livro-aberto-marine" class="modal-livro-aberto visual-marine no-select">
+        <button id="btn-fechar-marine" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-marine')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao no-select" style="color: #06406F;">Marine Essence</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #888; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra1')">
+                        <div id="trilho-obra1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="R3.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="R1.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="R2.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra2')">
+                        <div id="trilho-obra2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="S2.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="S1.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="S3.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra2'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra3" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra3'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra3')">
+                        <div id="trilho-obra3" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="t3.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="t1.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="t2.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra3" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra3'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra4" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra4'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra4')">
+                        <div id="trilho-obra4" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="ri2.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="ri1.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="ri3.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra4" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra4'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra5" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra5'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra5')">
+                        <div id="trilho-obra5" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="AzulL.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="AzulF.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="AzulR.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra5" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra5'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra6" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra6'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra6')">
+                        <div id="trilho-obra6" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Azul1L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Azul1F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Azul1R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra6" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra6'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra7" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra7'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra7')">
+                        <div id="trilho-obra7" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Azul2L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Azul2F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Azul2R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra7" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra7'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra8" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra8'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra8')">
+                        <div id="trilho-obra8" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Azul3L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Azul3F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Azul3R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra8" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra8'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="livro-aberto-gold" class="modal-livro-aberto visual-gold no-select">
+        <button id="btn-fechar-gold" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-gold')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao txt-gold-titulo no-select" style="color: #D4AF37;">Golden Embers</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #aaa; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-gold1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_gold_1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_gold_1')">
+                        <div id="trilho-obra_gold_1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="GoldL.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="GoldF.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="GoldR.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-gold1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_gold_1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-gold2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_gold_2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_gold_2')">
+                        <div id="trilho-obra_gold_2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Gold1L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Gold1F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Gold1R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-gold2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_gold_2'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-gold3" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_gold_3'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_gold_3')">
+                        <div id="trilho-obra_gold_3" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Gold2L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Gold2F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Gold2R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-gold3" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_gold_3'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="livro-aberto-green" class="modal-livro-aberto visual-green no-select">
+        <button id="btn-fechar-green" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-green')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao txt-green-titulo no-select" style="color: #50c878;">Emerald Flow</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #aaa; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-green1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_green_1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_green_1')">
+                        <div id="trilho-obra_green_1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Green1L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Green1F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Green1R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-green1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_green_1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-green2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_green_2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_green_2')">
+                        <div id="trilho-obra_green_2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="GreenL.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="GreenF.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="GreenR.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-green2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_green_2'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="livro-aberto-purple" class="modal-livro-aberto visual-purple no-select">
+        <button id="btn-fechar-purple" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-purple')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao txt-purple-titulo no-select" style="color: #d694ff;">Violet Mystique</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #aaa; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-purple1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_purple_1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_purple_1')">
+                        <div id="trilho-obra_purple_1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="PurpleL.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="PurpleF.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="PurpleR.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-purple1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_purple_1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-purple2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_purple_2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_purple_2')">
+                        <div id="trilho-obra_purple_2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Purple1L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Purple1F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Purple1R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-purple2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_purple_2'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="livro-aberto-random" class="modal-livro-aberto visual-random no-select">
+        <button id="btn-fechar-random" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-random')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao txt-random-titulo no-select" style="color: #ff007f;">Explosão de Cores</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #aaa; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-random1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_random_1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_random_1')">
+                        <div id="trilho-obra_random_1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="RandomL.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="RandomF.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="RandomR.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-random1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_random_1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-random2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_random_2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_random_2')">
+                        <div id="trilho-obra_random_2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Random1L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Random1F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Random1R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-random2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_random_2'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-random3" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_random_3'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_random_3')">
+                        <div id="trilho-obra_random_3" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Random2L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Random2F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Random2R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-random3" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_random_3'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-random4" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_random_4'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_random_4')">
+                        <div id="trilho-obra_random_4" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="Random3L.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Random3F.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="Random3R.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="CopyRight.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-random4" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_random_4'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-obra-detalhe" class="no-select">
+        <button id="btn-fechar-detalhe" class="fechar-livro no-select" style="border-color: #111; color: #111;" onclick="fecharDetalheGigante()">VOLTAR</button>
+        <div class="layout-detalhe">
+            <div class="detalhe-esquerda">
+                <h2 id="texto-detalhe-titulo" class="titulo-obra-gigante">Nome</h2>
+            </div>
+            <div class="detalhe-centro">
+                <div class="visualizador-slide no-select" style="height: 100%;">
+                    <button id="seta-esq-gigante" class="seta-slide seta-esq no-select" style="background: rgba(0,0,0,0.6);" onclick="mudarVistaGigante(-1)">&#10094;</button>
+                    <div class="carrossel-container no-select">
+                        <div id="trilho-gigante" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img id="img-gigante-esq" src="" class="img-obra" draggable="false" alt="Esquerda">
+                                <img src="CopyRight.png" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img id="img-gigante-centro" src="" class="img-obra" draggable="false" alt="Frente">
+                                <img src="CopyRight.png" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img id="img-gigante-dir" src="" class="img-obra" draggable="false" alt="Direita">
+                                <img src="CopyRight.png" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-gigante" class="seta-slide seta-dir no-select" style="background: rgba(0,0,0,0.6);" onclick="mudarVistaGigante(1)">&#10095;</button>
+                </div>
+            </div>
+            <div class="detalhe-direita">
+                <p id="texto-detalhe-bio" class="bio-obra-gigante">Biografia da obra...</p>
+                <button id="btn-pedir-info" class="botao-estilo escuro" onclick="enviarParaContacto()">Quero mais informações</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('contextmenu', e => e.preventDefault()); 
+        document.addEventListener('dragstart', e => e.preventDefault()); 
+        
+        document.addEventListener('keydown', function(e) {
+            if(e.key === 'F12' || 
+              (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || 
+              (e.ctrlKey && (e.key === 'U' || e.key === 'S')) ||
+              e.key === 'PrintScreen') {
+                e.preventDefault();
+                alert("As imagens deste site estão protegidas por direitos de autor (Copyright © Trish Symmonds).");
+            }
+        });
+        
+        document.addEventListener('keyup', (e) => {
+            if (e.key == 'PrintScreen') {
+                navigator.clipboard.writeText('');
+                alert("As imagens deste site estão protegidas por direitos de autor (Copyright © Trish Symmonds).");
+            }
+        });
+
+        if ('scrollRestoration' in history) { history.scrollRestoration = 'manual'; }
+        
+        let isScrolling = false;
+
+        function toggleLangMenu(tipo) {
+            document.getElementById('lang-dropdown-' + tipo).classList.toggle('show');
+        }
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.lang-selector')) {
+                document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show'));
+            }
+        });
+
+        function selecionarIdiomaOpcao() {
+            const n = idiomaAtualSite === 'pt' ? 'en' : 'pt';
+            document.querySelectorAll('.lang-dropdown').forEach(el => el.classList.remove('show'));
+            entrarNoSite(n);
+            window.scrollTo({ top: 0, behavior: 'smooth' }); 
+        }
+
+        // --- BASE DE DADOS ATUALIZADA (VENDIDAS) ---
+        // Apenas 'or4' (Labirinto Dourado) está true, o resto false
+        const b = {
+            o1: { i: ['R3.png', 'R1.png', 'R2.png'], pt: { t: "Oceano Profundo", b: "Esta obra representa a calma do oceano em tons de azul profundo e detalhes metálicos." }, en: { t: "Deep Ocean", b: "This piece represents the calm of the ocean in deep blue tones and metallic details." }, vendida: false },
+            o2: { i: ['S2.png', 'S1.png', 'S3.png'], pt: { t: "Vento em Tela", b: "A energia do vento capturada numa explosão de cores e linhas que nunca se cruzam." }, en: { t: "Wind on Canvas", b: "The energy of the wind captured in an explosion of colors and lines that never cross." }, vendida: false },
+            o3: { i: ['t3.png', 't1.png', 't2.png'], pt: { t: "Horizonte", b: "Inspirado no momento exato em que o céu toca a linha da água." }, en: { t: "Horizon", b: "Inspired by the exact moment the sky touches the water line." }, vendida: false },
+            o4: { i: ['ri2.png', 'ri1.png', 'ri3.png'], pt: { t: "Coral", b: "Uma viagem às profundezas para capturar as cores vibrantes dos recifes escondidos." }, en: { t: "Coral", b: "A journey to the depths to capture the vibrant colors of hidden reefs." }, vendida: false },
+            o5: { i: ['AzulL.png', 'AzulF.png', 'AzulR.png'], pt: { t: "Abismo Dourado", b: "Uma exploração do contraste entre o desconhecido e a esperança. Esta peça mergulha nos tons escuros do oceano." }, en: { t: "Golden Abyss", b: "An exploration of contrast between the unknown and hope. This piece dives into the ocean's darkest tones." }, vendida: false },
+            o6: { i: ['Azul1L.png', 'Azul1F.png', 'Azul1R.png'], pt: { t: "Reflexos de Safira", b: "Uma dança rítmica entre a luz e a água refletindo tonalidades vibrantes." }, en: { t: "Sapphire Reflections", b: "A rhythmic dance between light and water reflecting vibrant sapphire hues." }, vendida: false },
+            o7: { i: ['Azul2L.png', 'Azul2F.png', 'Azul2R.png'], pt: { t: "Ondas de Tinta", b: "Linhas moldadas pelo vento, traduzidas pela espátula com vigor." }, en: { t: "Waves of Paint", b: "Lines shaped by the wind, translated by the palette knife vigorously." }, vendida: false },
+            o8: { i: ['Azul3L.png', 'Azul3F.png', 'Azul3R.png'], pt: { t: "O Início", b: "A primeira centelha de imaginação traduzida em tons de azul." }, en: { t: "The Beginning", b: "The very first spark of imagination translated into shades of blue." }, vendida: false },
+            og1: { i: ['GoldL.png', 'GoldF.png', 'GoldR.png'], pt: { t: "Fusão de Ouro", b: "A beleza do ouro fundido fluindo sobre a tela." }, en: { t: "Golden Fusion", b: "The beauty of molten gold flowing across the canvas." }, vendida: false },
+            og2: { i: ['Gold1L.png', 'Gold1F.png', 'Gold1R.png'], pt: { t: "Alquimia da Luz", b: "Onde a escuridão encontra o brilho dourado." }, en: { t: "Alchemy of Light", b: "Where darkness meets golden radiance." }, vendida: false },
+            og3: { i: ['Gold2L.png', 'Gold2F.png', 'Gold2R.png'], pt: { t: "Raio de Sol", b: "Uma explosão de calor e brilho." }, en: { t: "Sunbeam", b: "An explosion of warmth and radiance." }, vendida: false },
+            ogr1: { i: ['Green1L.png', 'Green1F.png', 'Green1R.png'], pt: { t: "Sussurro da Floresta", b: "Uma viagem orgânica por texturas verdes vibrantes." }, en: { t: "Forest Whisper", b: "An organic journey through vibrant green textures." }, vendida: false },
+            ogr2: { i: ['GreenL.png', 'GreenF.png', 'GreenR.png'], pt: { t: "Rios Esmeralda", b: "Padrões fluidos que imitam correntes naturais." }, en: { t: "Emerald Rivers", b: "Fluid patterns mimicking natural currents." }, vendida: false },
+            op1: { i: ['PurpleL.png', 'PurpleF.png', 'PurpleR.png'], pt: { t: "Sinfonia Púrpura", b: "Uma dança vibrante de tons violeta e dourado." }, en: { t: "Purple Symphony", b: "A vibrant dance of intertwining violet and gold tones." }, vendida: false },
+            op2: { i: ['Purple1L.png', 'Purple1F.png', 'Purple1R.png'], pt: { t: "O Portal", b: "Camadas profundas de azul e roxo convergem para o centro." }, en: { t: "The Portal", b: "Deep layers of blue and purple converge towards the center." }, vendida: false },
+            or1: { i: ['RandomL.png', 'RandomF.png', 'RandomR.png'], pt: { t: "Explosão Cromática", b: "Uma profusão de cores vivas e contrastantes." }, en: { t: "Chromatic Explosion", b: "A profusion of vivid and contrasting colors merging organically." }, vendida: false },
+            or2: { i: ['Random1L.png', 'Random1F.png', 'Random1R.png'], pt: { t: "Onda de Turquesa", b: "Tons de azul turquesa e laranja cruzam-se numa onda hipnótica." }, en: { t: "Turquoise Wave", b: "Turquoise and orange shades cross in a hypnotic wave." }, vendida: false },
+            or3: { i: ['Random2L.png', 'Random2F.png', 'Random2R.png'], pt: { t: "Noite de Néon", b: "Traços luminosos revelam-se como relâmpagos de cor pura." }, en: { t: "Neon Night", b: "Luminous streaks reveal themselves like flashes of pure color." }, vendida: false },
+            or4: { i: ['Random3L.png', 'Random3F.png', 'Random3R.png'], pt: { t: "Labirinto Dourado", b: "Textura rica com espirais e linhas douradas." }, en: { t: "Golden Labyrinth", b: "Rich texture with golden spirals and lines." }, vendida: true }
+        };
+        
+        let idiomaAtualSite = 'pt';
+        let obraAbertaAtual = '';
+
+        function aplicarIdioma(i) {
+            idiomaAtualSite = i; 
+            const ptTD = "Português", enTD = "English", ptTM = "Pt", enTM = "Eng", ptF = "PT.png", enF = "ENG.png";
+            
+            document.getElementById('flag-current-desk').src = i === 'pt' ? ptF : enF;
+            document.getElementById('txt-current-desk').innerText = i === 'pt' ? ptTD : enTD;
+            document.getElementById('flag-option-desk').src = i === 'pt' ? enF : ptF;
+            document.getElementById('txt-option-desk').innerText = i === 'pt' ? enTD : ptTD;
+            document.getElementById('flag-current-mob').src = i === 'pt' ? ptF : enF;
+            document.getElementById('txt-current-mob').innerText = i === 'pt' ? ptTM : enTM;
+            document.getElementById('flag-option-mob').src = i === 'pt' ? enF : ptF;
+            document.getElementById('txt-option-mob').innerText = i === 'pt' ? enTM : ptTM;
+            
+            if (i === 'en') {
+                document.getElementById('link-contacto-pc').innerText = "Contact";
+                document.getElementById('link-arte-pc').innerText = "Artwork"; 
+                document.getElementById('link-historia-pc').innerText = "History";
+                document.getElementById('link-contacto-mob').innerText = "Contact";
+                document.getElementById('link-arte-mob').innerText = "Artwork"; 
+                document.getElementById('link-historia-mob').innerText = "History";
+                document.getElementById('btn-descobrir').innerText = "Artwork";
+                document.getElementById('titulo-galeria').innerText = "Collections";
+                document.getElementById('titulo-historia').innerText = "My Story";
+                document.getElementById('titulo-contacto').innerText = "Get in Touch";
+                document.getElementById('texto-poema').innerHTML = 'From imagination to canvas, from adventure to frame...<br>Lines shaped by the wind, acrylic dried by time.';
+                document.querySelectorAll('.txt-explorar').forEach(e => e.innerText = "Explore Collection");
+                document.querySelectorAll('.txt-gold-titulo').forEach(e => e.innerText = "Golden Embers");
+                document.querySelectorAll('.txt-green-titulo').forEach(e => e.innerText = "Emerald Flow");
+                document.querySelectorAll('.txt-purple-titulo').forEach(e => e.innerText = "Violet Mystique");
+                document.querySelectorAll('.txt-random-titulo').forEach(e => e.innerText = "Spectrum Flux");
+                document.getElementById('historia-titulo').innerText = "I am Trish Symmonds.";
+                document.getElementById('historia-paragrafo-1').innerText = "Some time ago, after stopping work, I saw my daily life change completely — from perpetual motion to a profound silence.";
+                document.getElementById('historia-paragrafo-2').innerText = "It was during the Covid period that I started painting, as a way to distract myself and relax. Alone, through trial and error, I learned and taught myself to create, transforming imagination into something real.";
+                document.getElementById('historia-paragrafo-3').innerText = "With time, I evolved. And from many attempts, works were born that today carry something unique — they don't have a single meaning, but the one that each person feels when looking.";
+                document.getElementById('historia-paragrafo-4').innerText = "And that is how I share a bit of myself… through my art. 🎨";
+                document.getElementById('btn-fechar-marine').innerText = "CLOSE";
+                document.getElementById('btn-fechar-gold').innerText = "CLOSE";
+                document.getElementById('btn-fechar-green').innerText = "CLOSE";
+                document.getElementById('btn-fechar-purple').innerText = "CLOSE";
+                document.getElementById('btn-fechar-random').innerText = "CLOSE";
+                document.querySelectorAll('.txt-instrucao-galeria').forEach(e => e.innerText = "Click on an artwork for details");
+                document.getElementById('btn-fechar-detalhe').innerText = "BACK";
+                document.getElementById('btn-pedir-info').innerText = "I want more info";
+                document.getElementById('label-telefone').innerText = "WhatsApp / Phone";
+                document.getElementById('form-nome').placeholder = "Name";
+                document.getElementById('form-assunto').placeholder = "Subject";
+                document.getElementById('form-mensagem').placeholder = "Message";
+                document.getElementById('btn-enviar').innerText = "Send Message";
+                document.getElementById('txt-copyright').innerText = "© 2026 Trish's Eye | Trish Symmonds. All rights reserved.";
+            } else {
+                document.getElementById('link-contacto-pc').innerText = "Contacto";
+                document.getElementById('link-arte-pc').innerText = "Arte";
+                document.getElementById('link-historia-pc').innerText = "História";
+                document.getElementById('link-contacto-mob').innerText = "Contacto";
+                document.getElementById('link-arte-mob').innerText = "Arte";
+                document.getElementById('link-historia-mob').innerText = "História";
+                document.getElementById('btn-descobrir').innerText = "Arte";
+                document.getElementById('titulo-galeria').innerText = "Coleções";
+                document.getElementById('titulo-historia').innerText = "A Minha História";
+                document.getElementById('titulo-contacto').innerText = "Contacto";
+                document.getElementById('texto-poema').innerHTML = 'Da imaginação ao quadro, da aventura à moldura...<br>Linhas moldadas pelo vento, acrílico seco pelo tempo.';
+                document.querySelectorAll('.txt-explorar').forEach(e => e.innerText = "Explorar Coleção");
+                document.querySelectorAll('.txt-gold-titulo').forEach(e => e.innerText = "Brasas Douradas");
+                document.querySelectorAll('.txt-green-titulo').forEach(e => e.innerText = "Fluxo Esmeralda");
+                document.querySelectorAll('.txt-purple-titulo').forEach(e => e.innerText = "Mística Violeta");
+                document.querySelectorAll('.txt-random-titulo').forEach(e => e.innerText = "Explosão de Cores");
+                document.getElementById('historia-titulo').innerText = "Sou Trish Symmonds.";
+                document.getElementById('historia-paragrafo-1').innerText = "Há algum tempo, após deixar de trabalhar, vi o meu dia a dia mudar completamente — do movimento constante para o silêncio.";
+                document.getElementById('historia-paragrafo-2').innerText = "Foi durante o período do Covid que comecei a pintar, como forma de me distrair e relaxar. Sozinha, entre falhas e erros, fui aprendendo e ensinando-me a criar, transformando a imaginação em algo real.";
+                document.getElementById('historia-paragrafo-3').innerText = "Com o tempo, evoluí. E de muitas tentativas nasceram obras que hoje carregam algo unique — não têm um só significado, mas aquele que cada pessoa sente ao olhar.";
+                document.getElementById('historia-paragrafo-4').innerText = "E é assim que partilho um pouco de mim… através da minha arte. 🎨";
+                document.getElementById('btn-fechar-marine').innerText = "FECHAR";
+                document.getElementById('btn-fechar-gold').innerText = "FECHAR";
+                document.getElementById('btn-fechar-green').innerText = "FECHAR";
+                document.getElementById('btn-fechar-purple').innerText = "FECHAR";
+                document.getElementById('btn-fechar-random').innerText = "FECHAR";
+                document.querySelectorAll('.txt-instrucao-galeria').forEach(e => e.innerText = "Clique numa obra para ver detalhes");
+                document.getElementById('btn-fechar-detalhe').innerText = "VOLTAR";
+                document.getElementById('btn-pedir-info').innerText = "Quero mais informações";
+                document.getElementById('label-telefone').innerText = "WhatsApp / Telefone";
+                document.getElementById('form-nome').placeholder = "Nome";
+                document.getElementById('form-assunto').placeholder = "Assunto";
+                document.getElementById('form-mensagem').placeholder = "Mensagem";
+                document.getElementById('btn-enviar').innerText = "Enviar Mensagem";
+                document.getElementById('txt-copyright').innerText = "© 2026 Trish's Eye | Trish Symmonds. Todos os direitos reservados.";
+            }
+        }
+
+        window.addEventListener('DOMContentLoaded', (e) => {
+            window.scrollTo(0, 0);
+            
+            // --- INJETAR SELOS "SOLD" NAS MINIATURAS AUTOMATICAMENTE ---
+            const mapIds = {
+                'o1': 'obra1', 'o2': 'obra2', 'o3': 'obra3', 'o4': 'obra4', 'o5': 'obra5', 'o6': 'obra6', 'o7': 'obra7', 'o8': 'obra8',
+                'og1': 'obra_gold_1', 'og2': 'obra_gold_2', 'og3': 'obra_gold_3',
+                'ogr1': 'obra_green_1', 'ogr2': 'obra_green_2',
+                'op1': 'obra_purple_1', 'op2': 'obra_purple_2',
+                'or1': 'obra_random_1', 'or2': 'obra_random_2', 'or3': 'obra_random_3', 'or4': 'obra_random_4'
+            };
+
+            for (const key in b) {
+                if (b[key].vendida) {
+                    const htmlId = mapIds[key];
+                    const trilho = document.getElementById('trilho-' + htmlId);
+                    if (trilho) {
+                        const containers = trilho.querySelectorAll('.container-imagem-relativa');
+                        containers.forEach(container => {
+                            const soldImg = document.createElement('img');
+                            soldImg.src = 'SOLD.PNG';
+                            soldImg.classList.add('img-vendida');
+                            soldImg.draggable = false;
+                            soldImg.loading = 'lazy';
+                            container.appendChild(soldImg);
+                        });
+                    }
+                }
+            }
+
+            const ig = localStorage.getItem('idiomaPreferidoTrish');
+            if (ig) {
+                document.getElementById('splash-screen').style.display = 'none';
+                const s = document.getElementById('site-principal');
+                s.style.display = 'block';
+                s.style.opacity = '1';
+                aplicarIdioma(ig);
+            }
+        });
+
+        function entrarNoSite(i) {
+            localStorage.setItem('idiomaPreferidoTrish', i);
+            const sp = document.getElementById('splash-screen');
+            const s = document.getElementById('site-principal');
+            s.style.display = 'block';
+            setTimeout(() => { s.style.transition = 'opacity 1.5s ease-in-out'; s.style.opacity = '1'; }, 50);
+            sp.style.opacity = '0';
+            setTimeout(() => { sp.style.display = 'none'; }, 800);
+            aplicarIdioma(i);
+        }
+
+        function rolarPara(i) {
+            if (isScrolling) return;
+            isScrolling = true;
+            const t = document.getElementById(i);
+            const tp = t.getBoundingClientRect().top + window.pageYOffset;
+            const sp = window.pageYOffset;
+            const d = tp - sp;
+            const dur = 1500; 
+            let s = null;
+            window.requestAnimationFrame(function step(time) {
+                if (!s) s = time;
+                const p = time - s;
+                const pp = Math.min(p / dur, 1);
+                const e = pp < .5 ? 4 * Math.pow(pp, 3) : 1 - Math.pow(-2 * pp + 2, 3) / 2;
+                window.scrollTo(0, sp + d * e);
+                if (p < dur) { window.requestAnimationFrame(step); } 
+                else { isScrolling = false; }
+            });
+        }
+
+        function abrirMenuMobile() { document.getElementById('menu-mobile').classList.add('ativo'); }
+        function fecharMenuMobile() { document.getElementById('menu-mobile').classList.remove('ativo'); }
+        function irPara(i) { fecharMenuMobile(); rolarPara(i); }
+
+        let v = { 
+            'obra1': 1, 'obra2': 1, 'obra3': 1, 'obra4': 1, 'obra5': 1, 'obra6': 1, 'obra7': 1, 'obra8': 1,
+            'obra_gold_1': 1, 'obra_gold_2': 1, 'obra_gold_3': 1,
+            'obra_green_1': 1, 'obra_green_2': 1,
+            'obra_purple_1': 1, 'obra_purple_2': 1,
+            'obra_random_1': 1, 'obra_random_2': 1, 'obra_random_3': 1, 'obra_random_4': 1
+        };
+
+        function rs(l) {
+            l.forEach(i => {
+                v[i] = 1;
+                const t = document.getElementById(`trilho-${i}`);
+                if(t) {
+                    t.style.transition = 'none'; 
+                    t.style.transform = `translateX(-33.333%)`;
+                    setTimeout(() => { t.style.transition = 'transform 0.8s cubic-bezier(0.25, 1, 0.5, 1)'; }, 50);
+                    as(i);
+                }
+            });
+        }
+
+        function abrirLivroMarine() {
+            const m = document.getElementById('livro-aberto-marine');
+            m.style.display = 'block';
+            setTimeout(() => { m.style.opacity = '1'; }, 10);
+            document.body.style.overflow = 'hidden'; 
+            rs(['obra1', 'obra2', 'obra3', 'obra4', 'obra5', 'obra6', 'obra7', 'obra8']);
+        }
+
+        function abrirLivroGold() {
+            const m = document.getElementById('livro-aberto-gold');
+            m.style.display = 'block';
+            setTimeout(() => { m.style.opacity = '1'; }, 10);
+            document.body.style.overflow = 'hidden'; 
+            rs(['obra_gold_1', 'obra_gold_2', 'obra_gold_3']);
+        }
+
+        function abrirLivroGreen() {
+            const m = document.getElementById('livro-aberto-green');
+            m.style.display = 'block';
+            setTimeout(() => { m.style.opacity = '1'; }, 10);
+            document.body.style.overflow = 'hidden'; 
+            rs(['obra_green_1', 'obra_green_2']);
+        }
+
+        function abrirLivroPurple() {
+            const m = document.getElementById('livro-aberto-purple');
+            m.style.display = 'block';
+            setTimeout(() => { m.style.opacity = '1'; }, 10);
+            document.body.style.overflow = 'hidden'; 
+            rs(['obra_purple_1', 'obra_purple_2']);
+        }
+
+        function abrirLivroRandom() {
+            const m = document.getElementById('livro-aberto-random');
+            m.style.display = 'block';
+            setTimeout(() => { m.style.opacity = '1'; }, 10);
+            document.body.style.overflow = 'hidden'; 
+            rs(['obra_random_1', 'obra_random_2', 'obra_random_3', 'obra_random_4']);
+        }
+
+        function fecharLivro(id) {
+            const m = document.getElementById(id);
+            if(m) {
+                m.style.opacity = '0';
+                setTimeout(() => { m.style.display = 'none'; }, 500);
+                document.body.style.overflow = 'auto'; 
+            }
+        }
+
+        function mudarVista(d, id) {
+            let n = v[id] + d;
+            if (n < 0) n = 0;
+            if (n > 2) n = 2;
+            if (n !== v[id]) {
+                v[id] = n;
+                document.getElementById(`trilho-${id}`).style.transform = `translateX(${-(v[id] * 33.333)}%)`;
+                as(id);
+            }
+        }
+
+        function as(id) {
+            let s = id;
+            if (id === 'obra_gold_1') s = 'gold1';
+            if (id === 'obra_gold_2') s = 'gold2';
+            if (id === 'obra_gold_3') s = 'gold3';
+            if (id === 'obra_green_1') s = 'green1';
+            if (id === 'obra_green_2') s = 'green2';
+            if (id === 'obra_purple_1') s = 'purple1';
+            if (id === 'obra_purple_2') s = 'purple2';
+            if (id === 'obra_random_1') s = 'random1';
+            if (id === 'obra_random_2') s = 'random2';
+            if (id === 'obra_random_3') s = 'random3';
+            if (id === 'obra_random_4') s = 'random4';
+            
+            if (v[id] === 0) document.getElementById(`seta-esq-${s.replace('obra_','')}`).classList.add('escondida'); else document.getElementById(`seta-esq-${s.replace('obra_','')}`).classList.remove('escondida');
+            if (v[id] === 2) document.getElementById(`seta-dir-${s.replace('obra_','')}`).classList.add('escondida'); else document.getElementById(`seta-dir-${s.replace('obra_','')}`).classList.remove('escondida');
+        }
+
+        let vga = 1;
+
+        function abrirDetalheGigante(id) {
+            obraAbertaAtual = id;
+            let realId = id;
+            if (id === 'obra1') realId = 'o1';
+            if (id === 'obra2') realId = 'o2';
+            if (id === 'obra3') realId = 'o3';
+            if (id === 'obra4') realId = 'o4';
+            if (id === 'obra5') realId = 'o5';
+            if (id === 'obra6') realId = 'o6';
+            if (id === 'obra7') realId = 'o7';
+            if (id === 'obra8') realId = 'o8';
+            if (id === 'obra_gold_1') realId = 'og1';
+            if (id === 'obra_gold_2') realId = 'og2';
+            if (id === 'obra_gold_3') realId = 'og3';
+            if (id === 'obra_green_1') realId = 'ogr1';
+            if (id === 'obra_green_2') realId = 'ogr2';
+            if (id === 'obra_purple_1') realId = 'op1';
+            if (id === 'obra_purple_2') realId = 'op2';
+            if (id === 'obra_random_1') realId = 'or1';
+            if (id === 'obra_random_2') realId = 'or2';
+            if (id === 'obra_random_3') realId = 'or3';
+            if (id === 'obra_random_4') realId = 'or4';
+
+            const o = b[realId];
+            
+            // Gerir carimbos "SOLD" no ecrã gigante dinamicamente
+            const giantModal = document.getElementById('modal-obra-detalhe');
+            giantModal.querySelectorAll('.img-vendida').forEach(e => e.remove()); // Limpar carimbos anteriores
+
+            if (o.vendida) {
+                giantModal.querySelectorAll('.container-imagem-relativa').forEach(container => {
+                    const soldImg = document.createElement('img');
+                    soldImg.src = 'SOLD.PNG';
+                    soldImg.classList.add('img-vendida', 'no-select');
+                    soldImg.draggable = false;
+                    soldImg.loading = 'lazy';
+                    container.appendChild(soldImg);
+                });
+            }
+
+            document.getElementById('texto-detalhe-titulo').innerText = o[idiomaAtualSite].t;
+            document.getElementById('texto-detalhe-bio').innerText = o[idiomaAtualSite].b;
+
+            // Atualizar o botão com base no facto da arte estar vendida
+            const btnInfo = document.getElementById('btn-pedir-info');
+            if (o.vendida) {
+                btnInfo.innerText = idiomaAtualSite === 'pt' ? "Interesse em recriação" : "Interested in recreation";
+            } else {
+                btnInfo.innerText = idiomaAtualSite === 'pt' ? "Quero mais informações" : "I want more info";
+            }
+
+            document.getElementById('img-gigante-esq').src = o.i[0];
+            document.getElementById('img-gigante-centro').src = o.i[1];
+            document.getElementById('img-gigante-dir').src = o.i[2];
+
+            vga = 1;
+            const t = document.getElementById('trilho-gigante');
+            t.style.transition = 'none'; 
+            t.style.transform = `translateX(-33.333%)`;
+            setTimeout(() => { t.style.transition = 'transform 0.8s cubic-bezier(0.25, 1, 0.5, 1)'; }, 50);
+            asg();
+
+            const m = document.getElementById('modal-obra-detalhe');
+            m.style.display = 'block';
+            setTimeout(() => { m.style.opacity = '1'; }, 10);
+        }
+
+        function fecharDetalheGigante() {
+            const m = document.getElementById('modal-obra-detalhe');
+            m.style.opacity = '0';
+            setTimeout(() => { m.style.display = 'none'; }, 500);
+        }
+
+        function mudarVistaGigante(d) {
+            let n = vga + d;
+            if (n < 0) n = 0;
+            if (n > 2) n = 2;
+            if (n !== vga) {
+                vga = n;
+                document.getElementById('trilho-gigante').style.transform = `translateX(${-(vga * 33.333)}%)`;
+                asg();
+            }
+        }
+
+        function asg() {
+            if (vga === 0) document.getElementById('seta-esq-gigante').classList.add('escondida'); else document.getElementById('seta-esq-gigante').classList.remove('escondida');
+            if (vga === 2) document.getElementById('seta-dir-gigante').classList.add('escondida'); else document.getElementById('seta-dir-gigante').classList.remove('escondida');
+        }
+
+        function enviarParaContacto() {
+            let realId = obraAbertaAtual;
+            if (realId === 'obra1') realId = 'o1';
+            if (realId === 'obra2') realId = 'o2';
+            if (realId === 'obra3') realId = 'o3';
+            if (realId === 'obra4') realId = 'o4';
+            if (realId === 'obra5') realId = 'o5';
+            if (realId === 'obra6') realId = 'o6';
+            if (realId === 'obra7') realId = 'o7';
+            if (realId === 'obra8') realId = 'o8';
+            if (realId === 'obra_gold_1') realId = 'og1';
+            if (realId === 'obra_gold_2') realId = 'og2';
+            if (realId === 'obra_gold_3') realId = 'og3';
+            if (realId === 'obra_green_1') realId = 'ogr1';
+            if (realId === 'obra_green_2') realId = 'ogr2';
+            if (realId === 'obra_purple_1') realId = 'op1';
+            if (realId === 'obra_purple_2') realId = 'op2';
+            if (realId === 'obra_random_1') realId = 'or1';
+            if (realId === 'obra_random_2') realId = 'or2';
+            if (realId === 'obra_random_3') realId = 'or3';
+            if (realId === 'obra_random_4') realId = 'or4';
+
+            const o = b[realId];
+            const t = o[idiomaAtualSite].t;
+
+            // Preenchimento de contacto automático para peças VENDIDAS
+            if (o.vendida) {
+                if (idiomaAtualSite === 'pt') {
+                    document.getElementById('form-assunto').value = "Pedido de Recriação: " + t;
+                    document.getElementById('form-mensagem').value = "Olá Trish, vi que a obra '" + t + "' já foi vendida, mas gostaria de saber se é possível recriar a mesma arte ou alguma muito parecida.";
+                } else {
+                    document.getElementById('form-assunto').value = "Recreation Request: " + t;
+                    document.getElementById('form-mensagem').value = "Hi Trish, I saw that the artwork '" + t + "' is already sold, but I would like to know if it is possible to recreate the same art or something very similar.";
+                }
+            } else {
+            // Preenchimento de contacto para peças DISPONÍVEIS
+                document.getElementById('form-assunto').value = "Informação: " + t;
+                if (idiomaAtualSite === 'pt') {
+                    document.getElementById('form-mensagem').value = "Olá Trish, gostaria de obter mais informações sobre a obra '" + t + "'.";
+                } else {
+                    document.getElementById('form-mensagem').value = "Hi Trish, I would like to get more information about the artwork '" + t + "'.";
+                }
+            }
+
+            fecharDetalheGigante();
+            fecharLivro('livro-aberto-marine');
+            fecharLivro('livro-aberto-gold');
+            fecharLivro('livro-aberto-green');
+            fecharLivro('livro-aberto-purple');
+            fecharLivro('livro-aberto-random');
+
+            setTimeout(() => { rolarPara('seccao-contacto'); }, 400);
+        }
+
+        document.getElementById('form-contacto').addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            const f = e.target;
+            const fd = new FormData(f);
+            const btn = document.getElementById('btn-enviar');
+            const to = btn.innerText;
+
+            btn.innerText = "A enviar..."; 
+
+            fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(fd).toString() })
+            .then(() => {
+                btn.innerText = "Mensagem Enviada!";
+                btn.style.backgroundColor = "#D4AF37"; 
+                btn.style.color = "#111";
+                btn.style.borderColor = "#D4AF37";
+                f.reset(); 
+                setTimeout(() => {
+                    btn.innerText = to;
+                    btn.style.backgroundColor = "transparent";
+                    btn.style.color = "#fff";
+                    btn.style.borderColor = "#fff";
+                }, 4000);
+            })
+            .catch((er) => { alert("Ocorreu um erro. Por favor tente novamente mais tarde."); btn.innerText = to; });
+        });
+
+        document.querySelectorAll('.modal-livro-aberto').forEach(m => {
+            m.addEventListener('click', function(e) {
+                if (e.target === this || e.target.classList.contains('conteudo-galeria') || e.target.classList.contains('grelha-fotos')) {
+                    fecharLivro(this.id);
+                }
+            });
+        });
+
+        document.getElementById('modal-obra-detalhe').addEventListener('click', function(e) {
+            if (e.target === this || e.target.classList.contains('layout-detalhe') || e.target.classList.contains('detalhe-centro')) {
+                fecharDetalheGigante();
+            }
+        });
+    </script>
+</body>
+</html>

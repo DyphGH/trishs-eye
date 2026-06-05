@@ -1,0 +1,644 @@
+﻿<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trish's Eye | Portfolio</title>
+    <meta name="description" content="Da imaginaÃ§Ã£o ao quadro, da aventura Ã  moldura. Portfolio de arte em acrÃ­lico por Trish.">
+    <meta name="author" content="Trish">
+    <meta property="og:title" content="Trish's Eye | Portfolio">
+    <meta property="og:description" content="Da imaginaÃ§Ã£o ao quadro, da aventura Ã  moldura... Linhas moldadas pelo vento, acrÃ­lico seco pelo tempo.">
+    <meta property="og:image" content="assets/images/r1.png">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#111111">
+    <link rel="icon" href="assets/images/title.png" type="image/png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body><div id="splash-screen" class="no-select">
+        <p class="titulo-script">Trish's eye</p>
+        <div class="botoes-idioma">
+            <button class="btn-lang no-select" onclick="entrarNoSite('pt')">Português</button>
+            <button class="btn-lang no-select" onclick="entrarNoSite('en')">English</button>
+        </div>
+    </div>
+
+    <div id="menu-mobile" class="no-select">
+        <button class="fechar-menu-mobile no-select" onclick="fecharMenuMobile()">✕</button>
+        <a class="menu-link-mobile no-select" id="link-arte-mob" onclick="irPara('seccao-arte')">Arte</a>
+        <a class="menu-link-mobile no-select" id="link-historia-mob" onclick="irPara('seccao-historia')">História</a>
+        <a class="menu-link-mobile no-select" id="link-contacto-mob" onclick="irPara('seccao-contacto')">Contacto</a>
+    </div>
+
+    <div id="site-principal">
+        
+        <header class="barra-topo no-select">
+            <div class="lang-selector lang-mobile no-select">
+                <div class="lang-current" onclick="toggleLangMenu('mob')">
+                    <img id="flag-current-mob" class="lang-flag" src="assets/images/pt.png" draggable="false" alt="Language">
+                    <span id="txt-current-mob" class="lang-txt-mob">Pt</span>
+                    <span class="setinha">▼</span>
+                </div>
+                <div id="lang-dropdown-mob" class="lang-dropdown">
+                    <div class="lang-option" onclick="selecionarIdiomaOpcao()">
+                        <img id="flag-option-mob" class="lang-flag" src="assets/images/eng.png" draggable="false" alt="Other Language">
+                        <span id="txt-option-mob" class="lang-txt-mob">Eng</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="desktop-links no-select">
+                <a class="menu-link no-select" id="link-contacto-pc" onclick="rolarPara('seccao-contacto')">Contacto</a>
+                <a class="menu-link no-select" id="link-arte-pc" onclick="rolarPara('seccao-arte')">Arte</a>
+            </div>
+            
+            <div style="text-align: center; flex: 0 1 auto;" class="no-select">
+                <p class="titulo-script-branco no-select" onclick="rolarPara('hero')">Trish's eye</p>
+            </div>
+            
+            <div class="desktop-links direita no-select">
+                <div class="lang-selector lang-desktop no-select">
+                    <div class="lang-current" onclick="toggleLangMenu('desk')">
+                        <img id="flag-current-desk" class="lang-flag" src="assets/images/pt.png" draggable="false" alt="Language">
+                        <span id="txt-current-desk" class="lang-txt-desk">Português</span>
+                        <span class="setinha">▼</span>
+                    </div>
+                    <div id="lang-dropdown-desk" class="lang-dropdown">
+                        <div class="lang-option" onclick="selecionarIdiomaOpcao()">
+                            <img id="flag-option-desk" class="lang-flag" src="assets/images/eng.png" draggable="false" alt="Other Language">
+                            <span id="txt-option-desk" class="lang-txt-desk">English</span>
+                        </div>
+                    </div>
+                </div>
+                <a class="menu-link no-select" id="link-historia-pc" onclick="rolarPara('seccao-historia')">História</a>
+            </div>
+
+            <div class="btn-hamburger no-select" onclick="abrirMenuMobile()">
+                <span></span><span></span><span></span>
+            </div>
+        </header>
+
+        <section class="seccao-full hero-section" id="hero">
+            <div class="frase-container no-select">
+                <h1 id="texto-poema" class="frase-poema no-select">
+                    Da imaginação ao quadro, da aventura à moldura...<br>Linhas moldadas pelo vento, acrílico seco pelo tempo.
+                </h1>
+            </div>
+            <button id="btn-descobrir" class="botao-descobrir-arte no-select" onclick="rolarPara('seccao-arte')">Arte</button>
+        </section>
+
+        <section id="seccao-arte" class="seccao-full no-select">
+            <h2 id="titulo-galeria" class="titulo-seccao no-select">Coleções</h2>
+            <div class="grelha-colecoes no-select">
+                <div class="livro-colecao capa-marine no-select" onclick="abrirLivroMarine()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo no-select">Marine Essence</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+                <div class="livro-colecao capa-gold no-select" onclick="abrirLivroGold()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo txt-gold-titulo no-select">Golden Embers</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+                <div class="livro-colecao capa-green no-select" onclick="abrirLivroGreen()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo txt-green-titulo no-select">Emerald Flow</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+                <div class="livro-colecao capa-purple no-select" onclick="abrirLivroPurple()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo txt-purple-titulo no-select">Violet Mystique</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+                <div class="livro-colecao capa-random no-select" onclick="abrirLivroRandom()">
+                    <div class="capa no-select">
+                        <span class="nome-estilo txt-random-titulo no-select">Explosão de Cores</span>
+                        <span class="clique-abrir txt-explorar no-select">Explorar Coleção</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccao-historia" class="seccao-full no-select">
+            <h2 id="titulo-historia" class="titulo-seccao no-select">A Minha História</h2>
+            <div class="historia-container no-select">
+                <div class="historia-foto-grid no-select">
+                    <img src="assets/images/trish.png" draggable="false" alt="Trish" class="img-trish-1 no-select">
+                    <img src="assets/images/trish2.png" draggable="false" alt="Trish" class="img-trish-2 no-select">
+                    <img src="assets/images/trish3.png" draggable="false" alt="Trish" class="img-trish-3 no-select">
+                </div>
+                <div class="historia-texto-wrapper no-select">
+                    <h3 id="historia-titulo" class="titulo-seccao no-select" style="color: #06406F; font-size: 1.8rem; margin-bottom: 15px;">Sou Trish Symmonds.</h3>
+                    <p id="historia-paragrafo-1" class="historia-texto no-select">Há algum tempo, após deixar de trabalhar, vi o meu dia a dia mudar completamente — do movimento constante para o silêncio.</p>
+                    <p id="historia-paragrafo-2" class="historia-texto no-select">Foi durante o período do Covid que comecei a pintar, como forma de me distrair e relaxar. Sozinha, entre falhas e erros, fui aprendendo e ensinando-me a criar, transformando a imaginação em algo real.</p>
+                    <p id="historia-paragrafo-3" class="historia-texto no-select">Com o tempo, evoluí. E de muitas tentativas nasceram obras que hoje carregam algo único — não têm um só significado, mas aquele que cada pessoa sente ao olhar.</p>
+                    <p id="historia-paragrafo-4" class="historia-texto no-select">E é assim que partilho um pouco de mim… através da minha arte. 🎨</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="seccao-contacto" class="seccao-full no-select">
+            <h2 id="titulo-contacto" class="titulo-seccao no-select">Contacto</h2>
+            <div class="contacto-container">
+                <div class="contacto-esquerdo">
+                    <div class="info-item">
+                        <span class="info-label no-select" id="label-email">Email</span>
+                        <a href="mailto:rayandtrisharco@gmail.com" target="_blank" class="info-texto">rayandtrisharco@gmail.com</a>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label no-select" id="label-telefone">WhatsApp / Telefone</span>
+                        <a href="https://wa.me/351933960332" target="_blank" class="info-texto">+351 933960332</a>
+                    </div>
+                    <a href="https://www.instagram.com/trish_eyes?utm_source=qr&igsh=MTUweWtpdWdnNmJhdw==" target="_blank" class="botao-estilo no-select">Instagram</a>
+                </div>
+                <div class="contacto-direito">
+                    <form name="contacto" method="POST" data-netlify="true" class="formulario-contacto" id="form-contacto">
+                        <input type="hidden" name="form-name" value="contacto" />
+                        <input type="text" id="form-nome" name="nome" placeholder="Nome" required>
+                        <input type="email" id="form-email" name="email" placeholder="Email" required>
+                        <input type="text" id="form-assunto" name="assunto" placeholder="Assunto" required>
+                        <textarea id="form-mensagem" name="mensagem" placeholder="Mensagem" rows="4" required></textarea>
+                        <button type="submit" id="btn-enviar" class="botao-estilo no-select">Enviar Mensagem</button>
+                    </form>
+                </div>
+            </div>
+            
+            <footer class="site-footer">
+                <span id="txt-copyright">© 2026 Trish's Eye | Trish Symmonds. Todos os direitos reservados.</span>
+            </footer>
+        </section>
+    </div>
+
+    <div id="livro-aberto-marine" class="modal-livro-aberto visual-marine no-select">
+        <button id="btn-fechar-marine" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-marine')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao no-select" style="color: #06406F;">Marine Essence</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #888; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra1')">
+                        <div id="trilho-obra1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/r3.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/r1.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/r2.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra2')">
+                        <div id="trilho-obra2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/s2.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/s1.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/s3.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra2'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra3" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra3'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra3')">
+                        <div id="trilho-obra3" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/t3.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/t1.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/t2.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra3" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra3'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra4" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra4'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra4')">
+                        <div id="trilho-obra4" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/ri2.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/ri1.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/ri3.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra4" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra4'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra5" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra5'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra5')">
+                        <div id="trilho-obra5" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azull.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azulf.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azulr.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra5" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra5'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra6" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra6'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra6')">
+                        <div id="trilho-obra6" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul1l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul1f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul1r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra6" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra6'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra7" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra7'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra7')">
+                        <div id="trilho-obra7" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul2l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul2f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul2r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra7" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra7'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-obra8" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra8'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra8')">
+                        <div id="trilho-obra8" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul3l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul3f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/azul3r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-obra8" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra8'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="livro-aberto-gold" class="modal-livro-aberto visual-gold no-select">
+        <button id="btn-fechar-gold" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-gold')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao txt-gold-titulo no-select" style="color: #D4AF37;">Golden Embers</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #aaa; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-gold1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_gold_1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_gold_1')">
+                        <div id="trilho-obra_gold_1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/goldl.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/goldf.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/goldr.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-gold1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_gold_1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-gold2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_gold_2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_gold_2')">
+                        <div id="trilho-obra_gold_2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/gold1l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/gold1f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/gold1r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-gold2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_gold_2'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-gold3" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_gold_3'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_gold_3')">
+                        <div id="trilho-obra_gold_3" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/gold2l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/gold2f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/gold2r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-gold3" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_gold_3'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="livro-aberto-green" class="modal-livro-aberto visual-green no-select">
+        <button id="btn-fechar-green" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-green')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao txt-green-titulo no-select" style="color: #50c878;">Emerald Flow</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #aaa; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-green1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_green_1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_green_1')">
+                        <div id="trilho-obra_green_1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/green1l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/green1f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/green1r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-green1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_green_1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-green2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_green_2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_green_2')">
+                        <div id="trilho-obra_green_2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/greenl.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/greenf.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/greenr.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-green2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_green_2'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="livro-aberto-purple" class="modal-livro-aberto visual-purple no-select">
+        <button id="btn-fechar-purple" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-purple')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao txt-purple-titulo no-select" style="color: #d694ff;">Violet Mystique</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #aaa; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-purple1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_purple_1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_purple_1')">
+                        <div id="trilho-obra_purple_1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/purplel.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/purplef.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/purpler.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-purple1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_purple_1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-purple2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_purple_2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_purple_2')">
+                        <div id="trilho-obra_purple_2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/purple1l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/purple1f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/purple1r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-purple2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_purple_2'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="livro-aberto-random" class="modal-livro-aberto visual-random no-select">
+        <button id="btn-fechar-random" class="fechar-livro no-select" onclick="fecharLivro('livro-aberto-random')">FECHAR</button>
+        <div class="conteudo-galeria no-select">
+            <h3 class="titulo-seccao txt-random-titulo no-select" style="color: #ff007f;">Explosão de Cores</h3>
+            <p class="txt-instrucao-galeria" style="font-family: 'Helvetica Neue', sans-serif; font-size: 0.8rem; letter-spacing: 2px; color: #aaa; text-transform: uppercase; margin-bottom: 40px;">Clique numa obra para ver detalhes</p>
+            <div class="grelha-fotos no-select">
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-random1" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_random_1'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_random_1')">
+                        <div id="trilho-obra_random_1" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/randoml.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/randomf.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/randomr.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-random1" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_random_1'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-random2" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_random_2'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_random_2')">
+                        <div id="trilho-obra_random_2" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random1l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random1f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random1r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-random2" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_random_2'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-random3" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_random_3'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_random_3')">
+                        <div id="trilho-obra_random_3" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random2l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random2f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random2r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-random3" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_random_3'); event.stopPropagation();">&#10095;</button>
+                </div>
+                <div class="visualizador-slide no-select">
+                    <button id="seta-esq-random4" class="seta-slide seta-esq no-select" onclick="mudarVista(-1, 'obra_random_4'); event.stopPropagation();">&#10094;</button>
+                    <div class="carrossel-container no-select" onclick="abrirDetalheGigante('obra_random_4')">
+                        <div id="trilho-obra_random_4" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random3l.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random3f.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img src="assets/images/random3r.png" loading="lazy" class="img-obra" draggable="false">
+                                <img src="assets/images/copyright.png" loading="lazy" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-random4" class="seta-slide seta-dir no-select" onclick="mudarVista(1, 'obra_random_4'); event.stopPropagation();">&#10095;</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-obra-detalhe" class="no-select">
+        <button id="btn-fechar-detalhe" class="fechar-livro no-select" style="border-color: #111; color: #111;" onclick="fecharDetalheGigante()">VOLTAR</button>
+        <div class="layout-detalhe">
+            <div class="detalhe-esquerda">
+                <h2 id="texto-detalhe-titulo" class="titulo-obra-gigante">Nome</h2>
+            </div>
+            <div class="detalhe-centro">
+                <div class="visualizador-slide no-select" style="height: 100%;">
+                    <button id="seta-esq-gigante" class="seta-slide seta-esq no-select" style="background: rgba(0,0,0,0.6);" onclick="mudarVistaGigante(-1)">&#10094;</button>
+                    <div class="carrossel-container no-select">
+                        <div id="trilho-gigante" class="trilho-imgs no-select">
+                            <div class="container-imagem-relativa">
+                                <img id="img-gigante-esq" src="" class="img-obra" draggable="false" alt="Esquerda">
+                                <img src="assets/images/copyright.png" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img id="img-gigante-centro" src="" class="img-obra" draggable="false" alt="Frente">
+                                <img src="assets/images/copyright.png" class="marca-agua" draggable="false">
+                            </div>
+                            <div class="container-imagem-relativa">
+                                <img id="img-gigante-dir" src="" class="img-obra" draggable="false" alt="Direita">
+                                <img src="assets/images/copyright.png" class="marca-agua" draggable="false">
+                            </div>
+                        </div>
+                    </div>
+                    <button id="seta-dir-gigante" class="seta-slide seta-dir no-select" style="background: rgba(0,0,0,0.6);" onclick="mudarVistaGigante(1)">&#10095;</button>
+                </div>
+            </div>
+            <div class="detalhe-direita">
+                <p id="texto-detalhe-bio" class="bio-obra-gigante">Biografia da obra...</p>
+                <button id="btn-pedir-info" class="botao-estilo escuro" onclick="enviarParaContacto()">Quero mais informações</button>
+            </div>
+        </div>
+    </div>
+    <script src="js/app.js" defer></script>
+</body>
+</html>

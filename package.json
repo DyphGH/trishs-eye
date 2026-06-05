@@ -1,0 +1,12 @@
+{
+  "name": "trishs-eye",
+  "version": "1.0.0",
+  "description": "Trish's Eye — portfolio de arte em acrílico",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes serve . -l 3000",
+    "start": "npm run dev"
+  },
+  "keywords": ["portfolio", "art", "trish"],
+  "author": "Trish"
+}
